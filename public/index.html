@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>YAG · Touch check</title>
+<style>body{font:18px system-ui;text-align:center;margin:5vw}button{border:0;background:#171717;color:white;font:bold 24px system-ui;padding:32px;border-radius:80px;touch-action:manipulation}</style>
+<h1>YAG · Touch check</h1><p>Build 3</p><button>Tap · 0</button><p id="status">Ready</p>
+<script>
+const btn=document.querySelector('button');let score=0
+btn.onclick=e=>{btn.textContent='Tap · '+(++score);document.querySelector('#status').textContent=(e.pointerType||'input')+' · '+innerWidth+' × '+innerHeight}
+if(parent!==window)parent.postMessage('yag:ready','*')
+</script></html>
